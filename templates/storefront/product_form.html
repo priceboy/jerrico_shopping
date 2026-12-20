@@ -1,0 +1,11 @@
+{% extends 'storefront/base.html' %}
+{% block title %}{% if product %}Edit {{ product.name }}{% else %}Add a product{% endif %} — {{ store.store_name }}{% endblock %}
+{% block content %}
+<section class="form-page">
+  <a class="back-link" href="{% url 'manage_products' %}">← Back to products</a>
+  <div class="form-heading"><span class="eyebrow">PRODUCT CATALOGUE</span><h1>{% if product %}Edit your <em>listing.</em>{% else %}Add something <em>good.</em>{% endif %}</h1><p>Fill in the details customers need to know.</p></div>
+  <form id="product-edit-form" method="post" enctype="multipart/form-data" class="admin-form">{% csrf_token %}{{ form.as_p }}</form>
+  {% if product and product.images.all %}<div class="existing-images admin-form"><label>Current photos</label><div>{% for image in product.images.all %}<figure><img src="{{ image.image.url }}" alt="{{ product.name }}">{% if image.is_primary %}<figcaption>Primary photo</figcaption>{% else %}<form method="post" action="{% url 'image_primary' image.pk %}">{% csrf_token %}<button>Make primary</button></form>{% endif %}<form method="post" action="{% url 'image_delete' image.pk %}">{% csrf_token %}<button>Remove photo</button></form></figure>{% endfor %}</div></div>{% endif %}
+  <div class="form-actions"><button form="product-edit-form" class="button button-dark" type="submit">Save product <span>↗</span></button><a href="{% url 'manage_products' %}">Cancel</a></div>
+</section>
+{% endblock %}
