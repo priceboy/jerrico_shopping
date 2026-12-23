@@ -1,1 +1,10 @@
-{% extends 'storefront/base.html' %}{% block title %}Category — {{ store.store_name }}{% endblock %}{% block content %}<section class="form-page"><a class="back-link" href="{% url 'manage_categories' %}">← Back to categories</a><div class="form-heading"><span class="eyebrow">CATALOGUE ORGANIZATION</span><h1>{% if category %}Edit a <em>category.</em>{% else %}Add a <em>category.</em>{% endif %}</h1><p>Leave parent blank to create a main category. Choose one to add a subcategory.</p></div><form method="post" class="admin-form">{% csrf_token %}{{ form.as_p }}<div class="form-actions"><button class="button button-dark">Save category ↗</button><a href="{% url 'manage_categories' %}">Cancel</a></div></form></section>{% endblock %}
+{% extends 'storefront/base.html' %}
+{% load store_ui %}
+{% block title %}{% ui 'Category' %} — {{ store.store_name }}{% endblock %}
+{% block content %}
+<section class="form-page" data-reveal>
+  <a class="back-link" href="{% url 'manage_categories' %}">← {% ui 'Back to categories' %}</a>
+  <div class="form-heading"><span class="eyebrow">{% ui 'CATALOGUE ORGANIZATION' %}</span><h1>{% if category %}{% ui 'Edit a category.' %}{% else %}{% ui 'Add a category.' %}{% endif %}</h1><p>{% ui 'Leave parent blank to create a main category. Choose one to add a subcategory.' %}</p></div>
+  <form method="post" class="admin-form">{% csrf_token %}{% for field in form %}{% if field.errors %}<ul class="errorlist">{% for error in field.errors %}<li>{% ui error %}</li>{% endfor %}</ul>{% endif %}<p><label for="{{ field.id_for_label }}">{% ui field.label %}</label>{{ field }}{% if field.help_text %}<small class="helptext">{% ui field.help_text %}</small>{% endif %}</p>{% endfor %}<div class="form-actions"><button class="button button-dark">{% ui 'Save category' %} ↗</button><a href="{% url 'manage_categories' %}">{% ui 'Cancel' %}</a></div></form>
+</section>
+{% endblock %}

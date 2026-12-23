@@ -1,4 +1,4 @@
-{% load static %}
+{% load static store_ui %}
 {% if products %}
 <div class="product-grid">
   {% for product in products %}
@@ -13,14 +13,14 @@
         {% elif 'land' in product.category.slug %}<img src="{% static 'storefront/demo/land.svg' %}" alt="Illustration of land" loading="lazy">
         {% else %}<div class="photo-placeholder"><span>{{ product.category.icon|default:'✦' }}</span></div>{% endif %}
         <span class="product-image-shade"></span>
-        {% if product.is_demo %}<span class="pill demo-pill">Demo listing</span>{% elif product.is_featured %}<span class="pill featured">Featured</span>{% endif %}
-        {% if product.availability == 'unavailable' %}<span class="pill sold">Unavailable</span>{% endif %}
+        {% if product.is_demo %}<span class="pill demo-pill">{% ui 'Demo listing' %}</span>{% elif product.is_featured %}<span class="pill featured">{% ui 'Featured' %}</span>{% endif %}
+        {% if product.availability == 'unavailable' %}<span class="pill sold">{% ui 'Unavailable' %}</span>{% endif %}
         <span class="view-arrow" aria-hidden="true">↗</span>
       </div>
-      <div class="product-info"><span class="eyebrow">{{ product.category.name }}{% if product.subcategory %} · {{ product.subcategory.name }}{% endif %}</span><h3>{{ product.name }}</h3><div class="product-bottom"><strong>{{ product.price|floatformat:0 }} <small>XAF</small></strong><span class="product-card-link">View item <b>↗</b></span></div></div>
+      <div class="product-info"><span class="eyebrow">{% ui product.category.name %}{% if product.subcategory %} · {% ui product.subcategory.name %}{% endif %}</span><h3>{{ product.name }}</h3><div class="product-bottom"><strong>{{ product.price|price_figures }} <small>XAF</small></strong><span class="product-card-link">{% ui 'View item' %} <b>↗</b></span></div><small class="price-words">{{ product.price|price_words }}</small></div>
     </a>
   {% endfor %}
 </div>
 {% else %}
-<div class="empty-state"><span>✳</span><h3>Something good is on its way</h3><p>There are no published items in this collection yet.</p><a class="button button-dark" href="{% url 'product_list' %}">Browse the collection</a></div>
+<div class="empty-state"><span>✳</span><h3>{% ui 'Something good is on its way' %}</h3><p>{% ui 'There are no published items in this collection yet.' %}</p><a class="button button-dark" href="{% url 'product_list' %}">{% ui 'Browse the collection' %}</a></div>
 {% endif %}

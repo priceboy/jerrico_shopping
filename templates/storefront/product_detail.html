@@ -1,5 +1,5 @@
 {% extends 'storefront/base.html' %}
-{% load static %}
+{% load static store_ui %}
 {% block title %}{{ product.name }} — {{ store.store_name }}{% endblock %}
 {% block content %}
 <div class="breadcrumb" data-reveal><a href="{% url 'home' %}">Home</a><span> / </span><a href="{% url 'category_detail' product.category.slug %}">{{ product.category.name }}</a><span> / </span>{{ product.name }}</div>
@@ -15,13 +15,13 @@
     {% else %}<div class="gallery-image photo-placeholder"><span>{{ product.category.icon|default:'✦' }}</span></div>{% endif %}
   </div>
   <div class="detail-copy">
-    <div class="detail-meta"><span class="eyebrow">{{ product.category.name }}{% if product.subcategory %} · {{ product.subcategory.name }}{% endif %}</span>{% if product.is_demo %}<span class="demo-label">DEMO · SAMPLE LISTING</span>{% endif %}</div>
+    <div class="detail-meta"><span class="eyebrow">{% ui product.category.name %}{% if product.subcategory %} · {% ui product.subcategory.name %}{% endif %}</span>{% if product.is_demo %}<span class="demo-label">{% ui 'DEMO · SAMPLE LISTING' %}</span>{% endif %}</div>
     <h1>{{ product.name }}</h1>
-    <strong class="detail-price">{{ product.price|floatformat:0 }} <small>XAF</small></strong>
-    <div class="availability {% if product.availability == 'available' %}is-available{% else %}is-unavailable{% endif %}"><i></i>{{ product.get_availability_display }}</div>
+    <strong class="detail-price">{{ product.price|price_figures }} <small>XAF</small></strong><span class="price-words detail-price-words">{{ product.price|price_words }}</span>
+    <div class="availability {% if product.availability == 'available' %}is-available{% else %}is-unavailable{% endif %}"><i></i>{% if product.availability == 'available' %}{% ui 'Available' %}{% else %}{% ui 'Unavailable' %}{% endif %}</div>
     <div class="detail-description">{{ product.description|linebreaks }}</div>
-    {% if product.is_demo %}<p class="demo-note">This is a temporary sample listing for the storefront preview.</p>{% elif whatsapp_url %}<a class="button button-whatsapp" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Ask about this item <span>↗</span></a>{% else %}<p class="contact-note">Contact details are being updated.</p>{% endif %}
+    {% if product.is_demo %}<p class="demo-note">{% ui 'This is a temporary sample listing for the storefront preview.' %}</p>{% elif whatsapp_url %}<a class="button button-whatsapp" href="{{ whatsapp_url }}" target="_blank" rel="noopener">{% ui 'Ask about this item' %} <span>↗</span></a>{% else %}<p class="contact-note">{% ui 'Contact details are being updated.' %}</p>{% endif %}
   </div>
 </section>
-<section class="section related-section" data-reveal><div class="section-heading"><div><span class="eyebrow">MORE GOOD FINDS</span><h2>Keep exploring</h2></div><a class="text-arrow" href="{% url 'product_list' %}">All products <span>↗</span></a></div></section>
+<section class="section related-section" data-reveal><div class="section-heading"><div><span class="eyebrow">{% ui 'MORE GOOD FINDS' %}</span><h2>{% ui 'Keep exploring' %}</h2></div><a class="text-arrow" href="{% url 'product_list' %}">{% ui 'All products' %} <span>↗</span></a></div></section>
 {% endblock %}
