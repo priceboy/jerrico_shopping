@@ -23,4 +23,4 @@ class CategoryForm(forms.ModelForm):
 class SettingsForm(forms.ModelForm):
     class Meta:
         model = SiteSettings
-        fields = ["store_name", "tagline", "logo", "whatsapp_number", "business_phone", "contact_email", "address"]
+        fields = ["store_name", "tagline", "logo", "whatsapp_number", "facebook_url", "telegram_url", "business_phone", "contact_email", "address"]

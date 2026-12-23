@@ -1,4 +1,5 @@
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+import re
 
 from django import template
 from django.utils.translation import get_language
@@ -92,6 +93,10 @@ FR_TRANSLATIONS = {
     "Category saved.": "Catégorie enregistrée.", "Category deleted.": "Catégorie supprimée.",
     "This category contains products. Move or delete them before removing it.": "Cette catégorie contient des articles. Déplacez-les ou supprimez-les avant de retirer la catégorie.",
     "Store settings updated.": "Paramètres de la boutique mis à jour.",
+    "Connect on social media": "Retrouvez-nous sur les réseaux sociaux",
+    "WhatsApp details coming soon": "Informations WhatsApp à venir",
+    "Facebook link coming soon": "Lien Facebook à venir", "Telegram link coming soon": "Lien Telegram à venir",
+    "Facebook url": "Lien Facebook", "Telegram url": "Lien Telegram",
     "This field is required.": "Ce champ est obligatoire.", "Enter a valid email address.": "Saisissez une adresse e-mail valide.",
     "Enter a valid phone number.": "Saisissez un numéro de téléphone valide.", "This field must be unique.": "Cette valeur doit être unique.",
 }
@@ -191,3 +196,9 @@ def price_words(value):
     if french:
         return words + (" franc CFA" if amount == 1 else " francs CFA")
     return words + (" CFA franc" if amount == 1 else " CFA francs")
+
+
+@register.filter
+def whatsapp_url(value):
+    digits = re.sub(r"\D", "", str(value or ""))
+    return f"https://wa.me/{digits}" if digits else ""

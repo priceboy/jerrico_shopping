@@ -76,6 +76,8 @@ class SiteSettings(models.Model):
     tagline = models.CharField(max_length=180, default="Good finds. Great value.")
     logo = models.ImageField(upload_to="store/", blank=True, validators=[FileExtensionValidator(["jpg", "jpeg", "png", "webp"])])
     whatsapp_number = models.CharField(max_length=24, blank=True, help_text="Include country code")
+    facebook_url = models.URLField(blank=True, help_text="Facebook page or profile URL")
+    telegram_url = models.URLField(blank=True, help_text="Telegram channel, group, or profile URL")
     business_phone = models.CharField(max_length=24, blank=True)
     contact_email = models.EmailField(blank=True)
     address = models.CharField(max_length=240, blank=True)
