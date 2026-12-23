@@ -1,1 +1,27 @@
-{% extends 'storefront/base.html' %}{% block title %}Owner dashboard — {{ store.store_name }}{% endblock %}{% block content %}<section class="dashboard-wrap"><div class="dashboard-heading"><div><span class="eyebrow">OWNER WORKSPACE</span><h1>Your store, <em>at a glance.</em></h1><p>Welcome back. Here's what's happening with your catalogue.</p></div><a class="button button-dark" href="{% url 'product_add' %}">＋ Add a product</a></div><div class="stats-grid"><div class="stat-card"><span>ALL PRODUCTS</span><strong>{{ product_count }}</strong><small>Across your catalogue</small></div><div class="stat-card"><span>CATEGORIES</span><strong>{{ category_count }}</strong><small>And growing</small></div><div class="stat-card"><span>AVAILABLE NOW</span><strong>{{ available_count }}</strong><small>Ready for an enquiry</small></div></div><div class="dashboard-shortcuts"><a href="{% url 'manage_products' %}"><span>▦</span><div><b>Manage products</b><small>Edit listings, pricing and availability</small></div>↗</a><a href="{% url 'manage_categories' %}"><span>◇</span><div><b>Categories</b><small>Organize your catalogue</small></div>↗</a><a href="{% url 'settings_edit' %}"><span>⚙</span><div><b>Store settings</b><small>Contact information and identity</small></div>↗</a></div><div class="section-heading admin-heading"><div><span class="eyebrow">LATEST UPDATES</span><h2>Recently added</h2></div><a href="{% url 'manage_products' %}" class="text-arrow">Manage all →</a></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>PRODUCT</th><th>PRICE</th><th>STATUS</th><th>ADDED</th><th></th></tr></thead><tbody>{% for p in recent_products %}<tr><td><strong>{{ p.name }}</strong><small>{{ p.category.name }}</small></td><td>{{ p.price|floatformat:0 }} XAF</td><td><span class="status-dot {% if p.is_published %}live{% endif %}"></span>{% if p.is_published %}Published{% else %}Draft{% endif %}</td><td>{{ p.created_at|date:'M j, Y' }}</td><td><a href="{% url 'product_edit' p.pk %}">Edit ↗</a></td></tr>{% empty %}<tr><td colspan="5">No products yet. Add one to get started.</td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}
+{% extends 'storefront/base.html' %}
+{% block title %}Owner dashboard — {{ store.store_name }}{% endblock %}
+{% block content %}
+<section class="dashboard-wrap premium-dashboard">
+  <div class="dashboard-heading owner-hero" data-reveal>
+    <div><span class="eyebrow">OWNER WORKSPACE</span><h1>Your store,<br><em>at a glance.</em></h1><p>Keep your catalogue looking its best.</p></div>
+    <a class="button button-blue" href="{% url 'product_add' %}"><span class="add-icon">+</span> Add a product</a>
+  </div>
+  <div class="stats-grid" data-reveal>
+    <div class="stat-card"><span>ALL PRODUCTS</span><strong>{{ product_count }}</strong><small>Across your catalogue</small></div>
+    <div class="stat-card"><span>CATEGORIES</span><strong>{{ category_count }}</strong><small>Browse your collections</small></div>
+    <div class="stat-card"><span>AVAILABLE NOW</span><strong>{{ available_count }}</strong><small>Ready for an enquiry</small></div>
+  </div>
+  <div class="dashboard-shortcuts" data-reveal>
+    <a href="{% url 'manage_products' %}"><span>▦</span><div><b>Manage products</b><small>Edit listings, pricing and availability</small></div><i>↗</i></a>
+    <a href="{% url 'manage_categories' %}"><span>◇</span><div><b>Categories</b><small>Organize your catalogue</small></div><i>↗</i></a>
+    <a href="{% url 'settings_edit' %}"><span>⚙</span><div><b>Store settings</b><small>Contact details and identity</small></div><i>↗</i></a>
+  </div>
+  <div class="dashboard-panel" data-reveal>
+    <div class="section-heading admin-heading"><div><span class="eyebrow">YOUR LATEST LISTINGS</span><h2>Recently added</h2></div><a href="{% url 'manage_products' %}" class="text-arrow">Manage all <span>↗</span></a></div>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>PRODUCT</th><th>PRICE</th><th>STATUS</th><th>ADDED</th><th></th></tr></thead><tbody>
+      {% for p in recent_products %}<tr><td><strong>{{ p.name }}</strong><small>{{ p.category.name }}</small></td><td>{{ p.price|floatformat:0 }} XAF</td><td><span class="status-dot {% if p.is_published %}live{% endif %}"></span>{% if p.is_published %}Published{% else %}Draft{% endif %}</td><td>{{ p.created_at|date:'M j, Y' }}</td><td><a href="{% url 'product_edit' p.pk %}">Edit ↗</a></td></tr>
+      {% empty %}<tr><td colspan="5" class="dashboard-empty">No products yet. Add your first listing to get started.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</section>
+{% endblock %}

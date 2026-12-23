@@ -1,7 +1,84 @@
-{% load static %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f5f8fc"><title>{% block title %}{{ store.store_name }}{% endblock %}</title><link rel="icon" type="image/jpeg" href="{% static 'storefront/images/jerrico-logo.jpg' %}"><link rel="stylesheet" href="{% static 'storefront/style.css' %}"></head><body>
-<header class="site-header"><a class="brand" href="{% url 'home' %}" aria-label="{{ store.store_name|default:'JERRICO SHOPPING' }} home">{% if store.logo %}<img class="brand-logo" src="{{ store.logo.url }}" alt="{{ store.store_name }}">{% else %}<img class="brand-logo" src="{% static 'storefront/images/jerrico-logo.jpg' %}" alt="{{ store.store_name|default:'JERRICO SHOPPING' }}">{% endif %}</a><form class="search" method="get" action="{% url 'product_list' %}"><span aria-hidden="true">âŒ•</span><input name="q" value="{{ request.GET.q }}" placeholder="Search products" aria-label="Search products"><button aria-label="Search">â†’</button></form><a class="header-link" href="{% url 'product_list' %}">Browse <span>â†—</span></a></header>
-<main>{% if messages %}<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
-<nav class="bottom-nav" aria-label="Main navigation"><a class="dock-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}"><span class="dock-icon">âŒ‚</span><small>Home</small></a><a class="dock-link {% if request.resolver_match.url_name == 'product_list' %}active{% endif %}" href="{% url 'product_list' %}"><span class="dock-icon">â–¦</span><small>Browse</small></a><button class="dock-link" type="button" aria-expanded="false" onclick="const d=document.querySelector('.category-drawer');const o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!o);d.classList.toggle('open',!o)"><span class="dock-icon">â—ˆ</span><small>Categories</small></button><button class="dock-link" type="button" onclick="const s=document.querySelector('.search input');s.scrollIntoView({behavior:'smooth',block:'center'});s.focus()"><span class="dock-icon">âŒ•</span><small>Search</small></button>{% if request.user.is_authenticated %}<a class="dock-link" href="{% url 'dashboard' %}"><span class="dock-icon">â—‰</span><small>Owner</small></a>{% endif %}</nav>
-<div class="category-drawer"><div class="drawer-top"><strong>Explore categories</strong><button type="button" aria-label="Close categories" onclick="document.querySelector('.category-drawer').classList.remove('open');document.querySelector('.bottom-nav button').setAttribute('aria-expanded','false')">Ã—</button></div><div class="drawer-categories">{% for item in nav_categories %}<a href="{% url 'category_detail' item.slug %}"><span class="drawer-icon">{{ item.icon|default:'âœ³' }}</span><span>{{ item.name }}</span><b>â†—</b></a>{% for child in item.children.all %}{% if child.is_active %}<a class="drawer-child" href="{% url 'category_detail' child.slug %}"><span class="drawer-icon">{{ child.icon|default:'Â·' }}</span><span>{{ child.name }}</span><b>â†—</b></a>{% endif %}{% endfor %}{% endfor %}</div></div><div class="drawer-backdrop" onclick="document.querySelector('.category-drawer').classList.remove('open')"></div>
-<footer><a class="footer-brand" href="{% url 'home' %}"><img src="{% if store.logo %}{{ store.logo.url }}{% else %}{% static 'storefront/images/jerrico-logo.jpg' %}{% endif %}" alt="{{ store.store_name }}"></a><div class="footer-bottom"><span>Â© {% now "Y" %} {{ store.store_name }}</span><a href="{% url 'login' %}">Owner sign in</a></div></footer></body></html>
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>{% block title %}{{ store.store_name }}{% endblock %}</title>
+  <link rel="icon" type="image/jpeg" href="{% static 'storefront/images/jerrico-logo.jpg' %}">
+  <link rel="stylesheet" href="{% static 'storefront/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="{{ store.store_name|default:'JERRICO SHOPPING' }} home">
+      {% if store.logo %}<img class="brand-logo" src="{{ store.logo.url }}" alt="{{ store.store_name }}">
+      {% else %}<img class="brand-logo" src="{% static 'storefront/images/jerrico-logo.jpg' %}" alt="{{ store.store_name|default:'JERRICO SHOPPING' }}">{% endif %}
+    </a>
+    <form class="search" method="get" action="{% url 'product_list' %}">
+      <span aria-hidden="true">⌕</span><input class="search-field" name="q" value="{{ request.GET.q }}" placeholder="Search products" aria-label="Search products">
+      <button aria-label="Search">↗</button>
+    </form>
+    <a class="header-link" href="{% url 'product_list' %}">Browse collection <span>↗</span></a>
+  </header>
 
+  <main>
+    {% if messages %}<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="dock-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}"><span class="dock-icon">⌂</span><small>Home</small></a>
+    <a class="dock-link {% if request.resolver_match.url_name == 'product_list' %}active{% endif %}" href="{% url 'product_list' %}"><span class="dock-icon">▦</span><small>Browse</small></a>
+    <button class="dock-link" id="categories-toggle" type="button" aria-expanded="false" aria-controls="category-drawer"><span class="dock-icon">◇</span><small>Categories</small></button>
+    <button class="dock-link" id="search-toggle" type="button"><span class="dock-icon">⌕</span><small>Search</small></button>
+    {% if request.user.is_authenticated %}<a class="dock-link" href="{% url 'dashboard' %}"><span class="dock-icon">◉</span><small>Owner</small></a>{% endif %}
+  </nav>
+
+  <aside class="category-drawer" id="category-drawer" aria-label="Explore categories" aria-hidden="true">
+    <div class="drawer-top"><strong>Explore categories</strong><button id="categories-close" type="button" aria-label="Close categories">×</button></div>
+    <div class="drawer-categories">
+      {% for item in nav_categories %}
+        <a href="{% url 'category_detail' item.slug %}"><span class="drawer-icon">{{ item.icon|default:'✦' }}</span><span>{{ item.name }}</span><b>↗</b></a>
+        {% for child in item.children.all %}{% if child.is_active %}<a class="drawer-child" href="{% url 'category_detail' child.slug %}"><span class="drawer-icon">·</span><span>{{ child.name }}</span><b>↗</b></a>{% endif %}{% endfor %}
+      {% endfor %}
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <footer>
+    <a class="footer-brand" href="{% url 'home' %}">{% if store.logo %}<img src="{{ store.logo.url }}" alt="{{ store.store_name }}">{% else %}<img src="{% static 'storefront/images/jerrico-logo.jpg' %}" alt="{{ store.store_name }}">{% endif %}</a>
+    <div class="footer-bottom"><span>© {% now "Y" %} {{ store.store_name }}</span><a href="{% url 'login' %}">Owner sign in</a></div>
+  </footer>
+
+  <script>
+    (() => {
+      const toggle = document.getElementById('categories-toggle');
+      const drawer = document.getElementById('category-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const close = document.getElementById('categories-close');
+      const setDrawer = (open) => {
+        drawer.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+      toggle.addEventListener('click', () => setDrawer(toggle.getAttribute('aria-expanded') !== 'true'));
+      close.addEventListener('click', () => setDrawer(false));
+      backdrop.addEventListener('click', () => setDrawer(false));
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setDrawer(false); });
+      document.getElementById('search-toggle').addEventListener('click', () => {
+        const field = document.querySelector('.search-field');
+        field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        field.focus({ preventScroll: true });
+      });
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion-ready');
+        const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+        }), { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        document.querySelectorAll('[data-reveal]').forEach((item) => observer.observe(item));
+      }
+    })();
+  </script>
+</body>
+</html>

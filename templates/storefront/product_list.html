@@ -1,1 +1,14 @@
-{% extends 'storefront/base.html' %}{% block title %}{% if category %}{{ category.name }}{% elif query %}Search: {{ query }}{% else %}The collection{% endif %} — {{ store.store_name }}{% endblock %}{% block content %}<section class="page-intro"><span class="eyebrow">{{ category.name|default:'THE COLLECTION' }}</span><h1>{% if category %}{{ category.name }}{% elif query %}Search results{% else %}Find your next <em>favourite.</em>{% endif %}</h1><p>{% if query %}Showing products matching “{{ query }}”{% else %}A little bit of everything, all in one place.{% endif %}</p></section><section class="section listing-section">{% include 'storefront/_products.html' with products=products %}{% if page.paginator.num_pages > 1 %}<div class="pagination">{% if page.has_previous %}<a href="?{% if query %}q={{ query }}&{% endif %}page={{ page.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?{% if query %}q={{ query }}&{% endif %}page={{ page.next_page_number }}">Next →</a>{% endif %}</div>{% endif %}</section>{% endblock %}
+{% extends 'storefront/base.html' %}
+{% block title %}{% if category %}{{ category.name }}{% elif query %}Search: {{ query }}{% else %}The collection{% endif %} — {{ store.store_name }}{% endblock %}
+{% block content %}
+<section class="page-intro collection-intro" data-reveal>
+  <span class="eyebrow">{% if category %}THE {{ category.name|upper }} EDIT{% elif query %}YOUR SEARCH{% else %}CURATED FOR EVERYDAY{% endif %}</span>
+  <h1>{% if category %}{{ category.name }}{% elif query %}Search results{% else %}The <em>collection.</em>{% endif %}</h1>
+  <p>{% if query %}Showing products matching “{{ query }}”.{% elif category %}Good finds, gathered in one place.{% else %}Explore the latest finds across JERRICO SHOPPING.{% endif %}</p>
+  {% if category.children.all %}<div class="collection-chips">{% for child in category.children.all %}{% if child.is_active %}<a href="{% url 'category_detail' child.slug %}">{{ child.name }} <span>↗</span></a>{% endif %}{% endfor %}</div>{% endif %}
+</section>
+<section class="section listing-section" data-reveal>
+  {% include 'storefront/_products.html' with products=products %}
+  {% if page.paginator.num_pages > 1 %}<div class="pagination">{% if page.has_previous %}<a href="?{% if query %}q={{ query }}&{% endif %}page={{ page.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?{% if query %}q={{ query }}&{% endif %}page={{ page.next_page_number }}">Next →</a>{% endif %}</div>{% endif %}
+</section>
+{% endblock %}
